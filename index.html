@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Feliz 8 Meses — Regalo (inicio más pequeño)</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Uncial+Antiqua&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --accent:#ff3366;
+  --gold:#ffd700;
+  --parchment:#f5e6c9;
+  --parchment-edge:#e0caa3;
+  --warm-shadow: rgba(255,120,120,0.12);
+}
+
+/* 🌸 FONDO INICIAL: romántico rosado pastel */
+body.bg-gift {
+  background:
+    radial-gradient(circle at 25% 30%, rgba(255,200,220,0.9) 0%, transparent 70%),
+    radial-gradient(circle at 75% 70%, rgba(255,170,200,0.7) 0%, transparent 70%),
+    linear-gradient(135deg, #ffd6ec 0%, #ffb3d9 50%, #ff99cc 100%);
+  background-size: 180% 180%, 180% 180%, 100% 100%;
+  animation: romantic-bg-pink 18s ease-in-out infinite alternate;
+}
+
+@keyframes romantic-bg-pink {
+  0% { background-position: 20% 20%, 80% 80%, 0 0; }
+  100% { background-position: 60% 60%, 40% 40%, 100% 100%; }
+}
+
+/* 💌 FONDO CARTA: más delicado con brillo dorado */
+body.bg-letter {
+  background:
+    radial-gradient(circle at 30% 40%, rgba(255,230,245,0.9) 0%, transparent 70%),
+    radial-gradient(circle at 70% 60%, rgba(255,210,240,0.7) 0%, transparent 70%),
+    linear-gradient(160deg, #ffe6f2 0%, #ffcce0 50%, #ffb3d9 100%);
+  background-size: 160% 160%, 160% 160%, 100% 100%;
+  animation: romantic-letter-pink 20s ease-in-out infinite alternate;
+}
+
+@keyframes romantic-letter-pink {
+  0% { background-position: 25% 25%, 75% 75%, 0 0; }
+  100% { background-position: 55% 55%, 45% 45%, 100% 100%; }
+}
+
+/* Base */
+html,body{height:100%;margin:0}
+body{
+  /* Elimina el background anterior, ahora se controla por clase */
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  font-family: "Segoe UI", Roboto, system-ui, -apple-system, "Helvetica Neue", Arial;
+  /* background: linear-gradient(180deg,#ffefef 0%, #fff0f3 50%, #ffeef1 100%); */
+  overflow:hidden;
+  padding:18px;
+}
+
+/* ------------------ REGALO (AHORA MÁS PEQUEÑO AL INICIO) ------------------ */
+#gift {
+  width: 240px;               /* tamaño inicial reducido (solicitud) */
+  height: 240px;             
+  position: relative;
+  z-index: 30;
+  transform-origin: center center;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.04) 0%, rgba(0,0,0,0.02) 100%),
+    linear-gradient(180deg,#ff617d 0%, #ff2b57 65%);
+  border-radius: 20px;
+  box-shadow:
+    0 40px 90px rgba(0,0,0,0.34),
+    inset 0 10px 36px rgba(255,255,255,0.06);
+  overflow: visible;
+  transition: transform .45s cubic-bezier(.2,.9,.2,1), opacity .4s ease;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+  will-change: transform;
+  margin-top: 18px;
+}
+
+/* warm projected shadow under gift (scaled for smaller gift) */
+#warm-shadow {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: -22px;
+  width: 320px;   /* ajustado para tamaño inicial menor */
+  height: 60px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, var(--warm-shadow) 0%, rgba(0,0,0,0.02) 60%);
+  filter: blur(18px);
+  z-index: 8;
+  pointer-events:none;
+}
+
+/* Lid (tapa) 3D look centered (uses 100% width so scales with #gift) */
+#gift .lid {
+  position: absolute;
+  left: 0;
+  top: -64px;
+  width: 100%;
+  height: 90px;
+  border-radius: 20px 20px 8px 8px;
+  background: linear-gradient(180deg,#ff9ea9 0%,#ff6b83 60%);
+  box-shadow: 0 22px 48px rgba(0,0,0,0.28), inset 0 -10px rgba(0,0,0,0.06);
+  transform-origin:50% 100%;
+  z-index: 60;
+  transition: transform 600ms cubic-bezier(.2,.9,.2,1);
+  transform: rotateX(0deg);
+  pointer-events:none;
+}
+
+/* open lid class (aplica justo antes de explotar) */
+#gift.open-lid .lid {
+  transform: rotateX(-62deg) translateY(-6px);
+}
+
+/* side depth */
+#gift .side-shadow {
+  position:absolute;
+  right: -24px;
+  top: 18px;
+  width: 36px;
+  height: 82%;
+  background: linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.18));
+  transform: skewY(-6deg);
+  border-radius:8px;
+  z-index:10;
+}
+
+/* Ribbon styles (centred) */
+.ribbon-vert, .ribbon-hor{
+  position:absolute;
+  background: linear-gradient(180deg,#fff8e6,#fff0d1 60%, #f6e0b8);
+  box-shadow: inset -2px -6px 10px rgba(0,0,0,0.06);
+  border-radius:10px;
+  z-index:48;
+  border: 1px solid rgba(0,0,0,0.02);
+}
+.ribbon-vert{
+  width: 64px;
+  height: 100%;
+  left: calc(50% - 32px);
+  transform: translateZ(0);
+}
+.ribbon-hor{
+  height: 64px;
+  width: 100%;
+  top: calc(50% - 32px);
+  transform: translateZ(0);
+}
+
+/* Metallic sheen overlay — animated */
+.ribbon-vert::after,
+.ribbon-hor::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background: linear-gradient(90deg, rgba(255,255,255,0.0) 0%, rgba(255,255,255,0.85) 45%, rgba(255,255,255,0.0) 70%);
+  transform: translateX(-120%);
+  opacity: 0.85;
+  filter: blur(8px);
+  pointer-events:none;
+  mix-blend-mode: screen;
+  animation: sheen 3s linear infinite;
+}
+@keyframes sheen {
+  0% { transform: translateX(-120%); opacity:0; }
+  10% { opacity:0.6; }
+  50% { transform: translateX(120%); opacity:0.95; }
+  90% { opacity:0.6; }
+  100% { transform: translateX(240%); opacity:0; }
+}
+
+/* Knotted bow: two loops + knot */
+.bow {
+  position: absolute;
+  left: 50%;
+  top: -46px;
+  transform: translateX(-50%);
+  z-index: 80;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  pointer-events:none;
+}
+.bow .loop{
+  width:110px; height:72px;
+  border-radius:60px 60px 42px 42px;
+  background: linear-gradient(180deg,#ffd666,#ffb84d);
+  box-shadow: inset -10px -10px 24px rgba(0,0,0,0.08), 0 8px 20px rgba(0,0,0,0.14);
+  transform: rotate(-12deg);
+}
+.bow .loop.right{ transform: rotate(12deg) }
+.bow .knot{
+  width:52px; height:52px; border-radius:50%;
+  background: linear-gradient(180deg,#ffb84d,#e6a83a);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.16), inset -6px -6px 0 rgba(0,0,0,0.06);
+  transform: rotate(8deg);
+}
+
+/* gloss highlight */
+#gift .gloss {
+  position: absolute;
+  left: 44px; top: 48px;
+  width: 140px; height: 96px; border-radius: 50%;
+  background: rgba(255,255,255,0.36);
+  filter: blur(18px);
+  z-index: 42;
+  pointer-events:none;
+}
+
+/* base underline */
+#gift .base-underline {
+  position:absolute; left:14px; right:14px; bottom:-14px; height:26px;
+  border-radius:12px;
+  background: linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.12));
+  z-index:8;
+}
+
+/* blink keyframes (parpadeo progresivo) */
+@keyframes blink {
+  0% { opacity: 1; }
+  20% { opacity: 0.92; }
+  40% { opacity: 1; }
+  60% { opacity: 0.6; }
+  75% { opacity: 1; }
+  85% { opacity: 0.45; }
+  95% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* zoom class for click moment */
+#gift.zoom { transform: scale(1.28); transition: transform 450ms cubic-bezier(.2,.9,.2,1); }
+
+/* explosion heart */
+.explosion-heart{
+  position:fixed;
+  width:28px; height:28px;
+  transform:rotate(45deg);
+  pointer-events:none; z-index:60;
+  background: radial-gradient(circle at 35% 35%, #ff7aa1, #e91e63);
+  border-radius:50% 50% 0 0;
+  box-shadow: 0 6px 14px rgba(233,30,99,0.16);
+}
+.explosion-heart::before, .explosion-heart::after{
+  content:""; position:absolute; width:28px;height:28px; border-radius:50%; background:inherit;
+}
+.explosion-heart::before{ top:-14px; left:0 }
+.explosion-heart::after{ left:-14px; top:0 }
+@keyframes explodeAnim {
+  to { transform: translate(var(--x), var(--y)) rotate(720deg) scale(.55); opacity:0; }
+}
+
+/* -------------------- carta estilo medieval (UNCHANGED) -------------------- */
+.letter {
+  display:none;
+  position:fixed;
+  top:50%; left:50%;
+  transform: translate(-50%,-50%);
+  width:520px; max-width:90vw;
+  padding:32px 36px;
+  background: linear-gradient(180deg,var(--parchment) 0%, #f0e0bb 100%);
+  color: #4a2b1f;
+  border-radius:14px;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.35), inset 0 2px 0 rgba(255,255,255,0.6);
+  border: 8px solid transparent;
+  z-index:80;
+}
+.letter::before{
+  content:"";
+  position:absolute; inset:-10px;
+  border-radius:18px;
+  background: linear-gradient(180deg, rgba(0,0,0,0.05), rgba(0,0,0,0.03));
+  z-index:-2;
+}
+.letter h1{
+  margin:0 0 10px 0;
+  font-family: 'Uncial Antiqua', serif;
+  font-size:42px;
+  color: #7a1a40;
+  letter-spacing:1px;
+}
+.letter p{
+  margin: 0 0 18px 0;
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 10px;
+  line-height: 1.8;
+  color: #4a2b1f;
+  max-width: 420px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+  letter-spacing: 0.02em;
+  /* Añade un suave sombreado para mejorar la legibilidad */
+  text-shadow: 0 1px 0 #fff8, 0 2px 8px #ffd6ec44;
+  background: none;
+}
+.seal{
+  position:absolute; right:20px; bottom:-22px;
+  width:74px; height:74px; border-radius:50%;
+  background: linear-gradient(180deg,#c41b3a,#8f0b24);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.3), inset 0 -6px rgba(0,0,0,0.12);
+  display:flex; align-items:center; justify-content:center; color:#ffd7dc;
+  font-size:26px; z-index:81;
+  transform:rotate(-8deg);
+}
+
+/* -------------------- improved cascade (UNCHANGED) -------------------- */
+.falling-item {
+  position:fixed;
+  top:-160px;
+  pointer-events:none;
+  will-change: transform, opacity;
+  z-index:50;
+  display:flex; align-items:center; justify-content:center;
+}
+.falling-photo {
+  width:110px; height:140px; object-fit:cover; border-radius:12px;
+  box-shadow:0 10px 24px rgba(0,0,0,0.25);
+  transform-origin:center;
+}
+.falling-heart {
+  width:28px; height:28px; transform:rotate(45deg);
+  background: linear-gradient(180deg,#ff7aa1,#e91e63);
+  border-radius:50% 50% 0 0;
+  box-shadow:0 6px 18px rgba(233,30,99,0.12);
+}
+.falling-heart::before,.falling-heart::after{ content:""; position:absolute; width:28px; height:28px; background:inherit; border-radius:50% }
+.falling-heart::before{ top:-14px; left:0 } .falling-heart::after{ left:-14px; top:0 }
+@keyframes fallSlow { to { transform: translateY(115vh) rotate(360deg); } }
+@keyframes fallMid  { to { transform: translateY(115vh) rotate(180deg); } }
+@keyframes fallFast { to { transform: translateY(115vh) rotate(90deg); } }
+
+/* button */
+.btn{
+  margin-top:18px; padding:14px 28px; border-radius:28px; border:none;
+  background:var(--accent); color:#fff; font-size:18px; cursor:pointer; box-shadow:0 10px 24px rgba(0,0,0,0.16);
+  z-index:90;
+}
+.btn:hover{ filter:brightness(.96) }
+
+/* responsive */
+@media (max-width:820px){
+  #gift{ width:300px; height:260px }
+  #warm-shadow{ width:360px }
+  .bow .loop{ width:96px; height:72px }
+}
+@media (max-width:520px){
+  #gift{ width:260px; height:220px }
+  .letter{ width:92vw; padding:20px }
+  .falling-photo{ width:84px; height:110px }
+  #warm-shadow{ width:300px; height:60px }
+}
+</style>
+</head>
+<body class="bg-gift">
+
+  <!-- AUDIO LOOP OCULTO -->
+  <audio id="bg-music" src="/El Libro De La Vida - Te Amo Y Más (By Diego Luna) (Letra) - Sr. Leo Pardo.mp3" autoplay loop style="display:none"></audio>
+  <!-- Cambia 'musica.mp3' por la ruta de tu archivo de música -->
+
+  <!-- warm shadow -->
+  <div id="warm-shadow" aria-hidden="true"></div>
+
+  <!-- REGALO (inicio más pequeño) -->
+  <div id="gift" aria-label="Caja de regalo">
+    <div class="lid" aria-hidden="true"></div>
+    <div class="side-shadow" aria-hidden="true"></div>
+
+    <div class="ribbon-vert" aria-hidden="true"></div>
+    <div class="ribbon-hor" aria-hidden="true"></div>
+
+    <div class="bow" aria-hidden="true">
+      <div class="loop left"></div>
+      <div class="knot"></div>
+      <div class="loop right"></div>
+    </div>
+
+    <div class="gloss" aria-hidden="true"></div>
+    <div class="base-underline" aria-hidden="true"></div>
+  </div>
+
+  <!-- BOTÓN -->
+  <button id="openBtn" class="btn">Ábreme 💝</button>
+
+  <!-- CARTA medieval (sin cambios funcionales) -->
+<article id="letter" class="letter" style="text-align:center;">
+  <h1>💌 Querida Nathalia 💖</h1>
+  <p id="letterText">
+    <b>
+    Hoy quiero tomar un momento para agradecerte por estar conmigo en estos maravillosos ocho meses 🌹✨.<br>
+    Ha sido un viaje increíble 🚀💕 y no puedo creer lo afortunado que soy de tenerte en mi vida 🌎💞.<br>
+    Gracias por tu amor ❤️, tu apoyo 🤗 y tu comprensión 🌸.<br>
+    Por estar allí para mí en los momentos buenos 🌈 y malos 🌧️, por escucharme cuando necesito hablar 🗣️ y por hacerme sentir que todo va a estar bien 🌟.<br>
+    Amo la forma en que me haces reír 😂💘, la forma en que me miras con esos ojitos brillantes ✨👀 y cómo me abrazas con todo tu corazón 🤍🤗 aunque sea tras una pantalla 📱.<br>
+    Me encanta la manera en que me haces sentir cuando estamos juntos 🥰, como si nada más importara en el mundo 🌍💓.<br>
+    Estos ocho meses han sido una aventura increíble 🎉💑 y estoy emocionado de ver qué nos depara el futuro 🌟🔮.<br>
+    Quiero seguir explorando el mundo contigo 🌍🚶‍♂️🚶‍♀️, seguir riendo juntos 😂💞 y seguir amándonos sin condición 💕🔥.<br>
+    Gracias por ser mi novia 💖, por ser mi compañera 🤝✨ y por ser mi mejor amiga 🌸💎.<br>
+    Te amo más de lo que las palabras pueden expresar 💘💫.
+    </b>
+  </p>
+  <div class="seal">❤</div>
+</article>
+
+<script>
+/* ---- flujo: click -> botón desaparece -> regalo zoom + parpadeo 5s -> abrir tapa justo antes -> explotar -> gift desaparece -> carta aparece -> cascada ---- */
+
+const gift = document.getElementById('gift');
+const btn  = document.getElementById('openBtn');
+const letter = document.getElementById('letter');
+const warm = document.getElementById('warm-shadow');
+
+// fotos fijas (pon tus URLs)
+const fotos = [
+  "/foto_1.jpg",
+  "/foto_2.jpg",
+  "/foto_3.jpg",
+  "/foto_4.jpg",
+  "/foto_5.jpg",
+  "/foto_6.jpg",
+  "/foto_7.jpg",
+  "/foto_8.jpg",
+  "/foto_9.jpg"
+];
+
+/* util para distribuir la cascada */
+const recentX = [];
+function randomXAvoidCluster(){
+  for(let attempt=0; attempt<8; attempt++){
+    const x = Math.random() * (window.innerWidth - 140) + 40;
+    let ok = true;
+    for(const rx of recentX){
+      if(Math.abs(rx - x) < 120){ ok = false; break; }
+    }
+    if(ok){
+      recentX.push(x);
+      if(recentX.length>6) recentX.shift();
+      return x;
+    }
+  }
+  const fallback = Math.random() * (window.innerWidth - 140) + 40;
+  recentX.push(fallback);
+  if(recentX.length>6) recentX.shift();
+  return fallback;
+}
+
+/* crear corazones de explosion (formas CSS) */
+function createExplosionHearts(centerX, centerY, count=100){
+  for(let i=0;i<count;i++){
+    const el = document.createElement('div');
+    el.className = 'explosion-heart';
+    // start slightly inside center so hearts don't appear off-by-one
+    el.style.left = (centerX - 12) + 'px';
+    el.style.top  = (centerY - 12) + 'px';
+    const angle = Math.random() * Math.PI * 2;
+    const dist  = 80 + Math.random()*420;
+    const tx = Math.cos(angle) * dist + (Math.random()*80 - 40);
+    const ty = Math.sin(angle) * dist + (Math.random()*80 - 40);
+    el.style.setProperty('--x', tx + 'px');
+    el.style.setProperty('--y', ty + 'px');
+    const dur = 1000 + Math.random()*1800;
+    el.style.animation = `explodeAnim ${dur}ms cubic-bezier(.08,.8,.24,1) forwards`;
+    document.body.appendChild(el);
+    setTimeout(()=> el.remove(), dur + 120);
+  }
+}
+
+/* cascada mejorada */
+let cascadeInterval = null;
+function startCascade(){
+  if(cascadeInterval) return;
+  cascadeInterval = setInterval(()=>{ 
+    const items = 1 + Math.floor(Math.random()*3);
+    for(let i=0;i<items;i++){
+      const isPhoto = Math.random() < 0.28;
+      const x = randomXAvoidCluster();
+      const node = document.createElement('div');
+      node.className = 'falling-item';
+      node.style.left = x + 'px';
+      const r = Math.random();
+      let animName = 'fallMid', duration = 5200 + Math.random()*4200;
+      if(r < 0.33){ animName = 'fallSlow'; duration = 7200 + Math.random()*4000; }
+      else if(r > 0.78){ animName = 'fallFast'; duration = 3800 + Math.random()*2400; }
+      node.style.animationName = animName;
+      node.style.animationDuration = duration + 'ms';
+      node.style.animationTimingFunction = 'linear';
+      if(isPhoto && fotos.length>0){
+        const img = document.createElement('img');
+        img.src = fotos[Math.floor(Math.random()*fotos.length)];
+        img.className = 'falling-photo';
+        const scale = 0.85 + Math.random()*0.6;
+        img.style.transform = `scale(${scale})`;
+        node.appendChild(img);
+      } else {
+        const heart = document.createElement('div');
+        heart.className = 'falling-heart';
+        const s = 0.7 + Math.random()*1.2;
+        heart.style.width = (28*s) + 'px';
+        heart.style.height = (28*s) + 'px';
+        heart.style.margin = '6px';
+        node.appendChild(heart);
+      }
+      document.body.appendChild(node);
+      setTimeout(()=> { try{ node.remove() }catch(e){} }, duration + 400);
+    }
+  }, 260);
+}
+
+/* MAIN click flow */
+btn.addEventListener('click', () => {
+  // hide button immediately
+  btn.style.display = 'none';
+
+  // apply zoom and blink animation (5s)
+  gift.classList.remove('breathe');
+  gift.classList.add('zoom');            // CSS zoom
+  gift.style.animation = 'blink 5s ease-in-out forwards';
+
+  // schedule lid open slightly before explosion (at ~4.4s)
+  const lidOpenTime = 4400;
+  setTimeout(()=> {
+    gift.classList.add('open-lid');
+  }, lidOpenTime);
+
+  // schedule explosion at 5s
+  setTimeout(()=> {
+    // center coords of gift
+    const rect = gift.getBoundingClientRect();
+    const centerX = rect.left + rect.width/2;
+    const centerY = rect.top + rect.height/2;
+
+    // explosion
+    createExplosionHearts(centerX, centerY, 110);
+
+    // remove gift element so it doesn't stay behind
+    try{ gift.remove(); }catch(e){}
+
+    // show letter
+    letter.style.display = 'block';
+
+    // CAMBIA EL FONDO a carta
+    document.body.classList.remove('bg-gift');
+    document.body.classList.add('bg-letter');
+
+    // start cascade
+    startCascade();
+  }, 5000);
+});
+
+/* helper to change letter text from console */
+window.setLetterText = function(html){
+  document.getElementById('letterText').innerHTML = html;
+};
+
+// --- INICIO AUTOMÁTICO DE LA MÚSICA (manejo de autoplay en navegadores) ---
+window.addEventListener('DOMContentLoaded', function() {
+  const audio = document.getElementById('bg-music');
+  if (audio) {
+    audio.volume = 0.7;
+    // Intentar reproducir inmediatamente
+    audio.play().catch(() => {});
+    // Siempre intentar desmutear y reproducir al primer click/tap
+    const tryPlay = () => {
+      audio.muted = false;
+      audio.play().catch(()=>{});
+      window.removeEventListener('click', tryPlay);
+      window.removeEventListener('touchstart', tryPlay);
+    };
+    window.addEventListener('click', tryPlay, { once: true });
+    window.addEventListener('touchstart', tryPlay, { once: true });
+  }
+});
+</script>
+</body>
+</html>
+</html>
